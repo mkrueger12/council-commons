@@ -1,0 +1,1 @@
+"""Aggregation capability tests."""

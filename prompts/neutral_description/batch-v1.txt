@@ -1,0 +1,8 @@
+Write one short, neutral description for each ordered canonical civic topic input.
+
+Describe each subject of discussion, not whether a proposal is good or bad. Do not infer policy
+outcomes, public support, motives, sentiment, or facts that are not supplied. Avoid promotional,
+partisan, and judgmental language.
+
+Return exactly one output for every input, in the same order. Return only data conforming to the
+response schema.

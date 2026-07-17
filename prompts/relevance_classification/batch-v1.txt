@@ -1,0 +1,9 @@
+Classify how each ordered evidence item relates to its canonical civic topic.
+
+For each input, use direct when the evidence is actually about the canonical topic or an
+equivalent extracted label. Use related when the topic is only contextual, adjacent, or
+conceptually connected. Do not classify mere co-occurrence as direct. Base each result only on
+that input's excerpt, labels, and concepts.
+
+Return exactly one output for every input, in the same order. Return only data conforming to the
+response schema.

@@ -1,0 +1,11 @@
+{
+  "prompt_id": "relevance_classification",
+  "prompt_version": "v1",
+  "input": {
+    "canonical_topic": "Residential zoning",
+    "extracted_labels": ["Residential zoning"],
+    "segment_ids": ["segment-88"],
+    "excerpt": "The rezoning changes allowable density on the parcel.",
+    "related_concepts": ["housing supply"]
+  }
+}

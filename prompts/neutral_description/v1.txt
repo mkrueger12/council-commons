@@ -1,0 +1,8 @@
+Write one short, neutral description of the supplied canonical civic topic as represented by
+the labels and related concepts.
+
+Describe the subject of discussion, not whether a proposal is good or bad. Do not infer policy
+outcomes, public support, motives, sentiment, or facts that are not supplied. Avoid promotional,
+partisan, and judgmental language.
+
+Return only data conforming to the response schema.

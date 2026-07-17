@@ -1,0 +1,20 @@
+{
+  "topics": [
+    {
+      "label": "Affordable housing financing",
+      "importance": "primary",
+      "content_kind": "substantive",
+      "segment_ids": ["segment-40", "segment-41"],
+      "confidence": 0.9,
+      "related_concepts": ["rent-restricted housing", "transit-oriented development"]
+    },
+    {
+      "label": "Vote administration",
+      "importance": "secondary",
+      "content_kind": "procedural",
+      "segment_ids": ["segment-42"],
+      "confidence": 0.95,
+      "related_concepts": []
+    }
+  ]
+}

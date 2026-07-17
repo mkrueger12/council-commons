@@ -1,0 +1,8 @@
+Classify how the supplied evidence relates to the canonical civic topic.
+
+Use direct when the evidence is actually about the canonical topic or an equivalent extracted
+label. Use related when the topic is only contextual, adjacent, or conceptually connected.
+Do not classify mere co-occurrence as direct. Base the result only on the excerpt and supplied
+labels and concepts.
+
+Return only data conforming to the response schema.

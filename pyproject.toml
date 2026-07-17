@@ -1,0 +1,69 @@
+[project]
+name = "council-commons"
+version = "0.1.0"
+description = "Evidence-backed civic intelligence for San Diego City Council meetings"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+dependencies = [
+    "fastapi>=0.116.0,<1",
+    "google-cloud-bigquery>=3.35.0,<4",
+    "google-cloud-speech>=2.33.0,<3",
+    "google-cloud-storage>=3.2.0,<4",
+    "google-genai>=1.28.0,<2",
+    "httpx>=0.28.0,<1",
+    "pydantic>=2.11.0,<3",
+    "pydantic-settings>=2.10.0,<3",
+    "streamlit>=1.47.0,<2",
+    "uvicorn>=0.35.0,<1",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.403",
+    "pytest>=8.4.0,<9",
+    "pytest-cov>=6.2.0,<7",
+    "ruff>=0.12.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["apps", "packages"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812",
+    "D100",
+    "D101",
+    "D102",
+    "D103",
+    "D104",
+    "D105",
+    "D106",
+    "D107",
+    "D203",
+    "D212",
+    "S101",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["ANN401", "PLR2004"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+include = ["apps", "packages", "scripts", "tests"]
+exclude = [".venv"]
+reportMissingTypeStubs = "none"
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers"
+testpaths = ["tests"]

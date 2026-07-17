@@ -1,0 +1,19 @@
+{
+  "topics": [
+    {
+      "canonical_topic": "Housing affordability",
+      "extracted_labels": ["Affordable housing", "Cost of housing"],
+      "related_concepts": ["rent burden"]
+    },
+    {
+      "canonical_topic": "Homelessness",
+      "extracted_labels": ["Homelessness services"],
+      "related_concepts": ["shelter services"]
+    },
+    {
+      "canonical_topic": "Residential zoning",
+      "extracted_labels": ["Residential zoning"],
+      "related_concepts": ["land use"]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "prompt_id": "topic_normalization",
+  "prompt_version": "v1",
+  "input": {
+    "extracted_labels": [
+      "Affordable housing",
+      "Cost of housing",
+      "Homelessness services",
+      "Residential zoning"
+    ]
+  }
+}

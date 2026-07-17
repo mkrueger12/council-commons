@@ -1,0 +1,9 @@
+{
+  "prompt_id": "neutral_description",
+  "prompt_version": "v1",
+  "input": {
+    "canonical_topic": "Housing affordability",
+    "extracted_labels": ["Affordable housing", "Housing costs"],
+    "related_concepts": ["rent burden", "rent-restricted housing"]
+  }
+}

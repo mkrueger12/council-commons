@@ -1,0 +1,400 @@
+{
+  "format": "council-commons-enrichment-benchmark",
+  "schema_version": 1,
+  "benchmark_version": "synthetic-development-v1",
+  "corpus_kind": "synthetic_development",
+  "satisfies_real_release_corpus": false,
+  "disclaimer": "These are synthetic development fixtures. They are not reviewed real meetings and do not satisfy the required real release corpus.",
+  "examples": [
+    {
+      "meeting_id": "synthetic-benchmark-2024-regular",
+      "provenance": {
+        "source_url": "https://benchmark.synthetic.test/2024-regular",
+        "source_label": "Synthetic regular-meeting development fixture",
+        "corpus_kind": "synthetic_development",
+        "attribution": "Authored for deterministic local development; no real speaker or meeting is represented."
+      },
+      "transcript_span": {
+        "start_seconds": 0.0,
+        "end_seconds": 480.0,
+        "segments": [
+          {
+            "id": "regular-procedure-open",
+            "sequence": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 30.0,
+            "speaker_label": "Clerk",
+            "text": "This synthetic meeting is called to order. The clerk will record attendance and approve the agenda.",
+            "content_kind": "procedural"
+          },
+          {
+            "id": "regular-housing-1",
+            "sequence": 1,
+            "start_seconds": 30.0,
+            "end_seconds": 130.0,
+            "speaker_label": "Council member",
+            "text": "Council members debate a synthetic affordable-housing fund, rent burdens, and the number of income-restricted homes it could finance.",
+            "content_kind": "substantive"
+          },
+          {
+            "id": "regular-housing-2",
+            "sequence": 2,
+            "start_seconds": 130.0,
+            "end_seconds": 230.0,
+            "speaker_label": "Housing staff",
+            "text": "Staff compare housing-cost assumptions and explain how the fictional program would preserve affordable rentals.",
+            "content_kind": "substantive"
+          },
+          {
+            "id": "regular-zoning-1",
+            "sequence": 3,
+            "start_seconds": 230.0,
+            "end_seconds": 320.0,
+            "speaker_label": "Planning staff",
+            "text": "Planning staff present a separate synthetic residential-zoning proposal for duplexes near transit corridors.",
+            "content_kind": "substantive"
+          },
+          {
+            "id": "regular-zoning-2",
+            "sequence": 4,
+            "start_seconds": 320.0,
+            "end_seconds": 410.0,
+            "speaker_label": "Public commenter",
+            "text": "A public commenter discusses neighborhood design and asks that the zoning proposal remain distinct from housing subsidy policy.",
+            "content_kind": "substantive"
+          },
+          {
+            "id": "regular-passing-mention",
+            "sequence": 5,
+            "start_seconds": 410.0,
+            "end_seconds": 430.0,
+            "speaker_label": "Council member",
+            "text": "A speaker briefly mentions homelessness as one of many regional concerns before returning to the zoning vote.",
+            "content_kind": "substantive"
+          },
+          {
+            "id": "regular-procedure-close",
+            "sequence": 6,
+            "start_seconds": 430.0,
+            "end_seconds": 480.0,
+            "speaker_label": "Chair",
+            "text": "The synthetic motion passes, the clerk announces the next item, and the meeting recesses.",
+            "content_kind": "procedural"
+          }
+        ]
+      },
+      "expected_major_topics": [
+        {
+          "canonical_topic": "Housing affordability",
+          "accepted_labels": ["Affordable housing", "Housing costs"],
+          "expected_evidence_segment_ids": ["regular-housing-1", "regular-housing-2"],
+          "attention_range": {
+            "minimum_duration_seconds": 180.0,
+            "maximum_duration_seconds": 240.0,
+            "minimum_attention_score": null,
+            "maximum_attention_score": null
+          },
+          "reviewer_notes": "Both housing segments sustain discussion of costs and an affordability program."
+        },
+        {
+          "canonical_topic": "Residential zoning",
+          "accepted_labels": ["Zoning reform"],
+          "expected_evidence_segment_ids": ["regular-zoning-1", "regular-zoning-2"],
+          "attention_range": {
+            "minimum_duration_seconds": 150.0,
+            "maximum_duration_seconds": 220.0,
+            "minimum_attention_score": null,
+            "maximum_attention_score": null
+          },
+          "reviewer_notes": "Zoning is related to housing but is a separate policy discussion in this fixture."
+        }
+      ],
+      "forbidden_topics": [
+        {
+          "topic": "Homelessness",
+          "aliases": ["Unsheltered homelessness"],
+          "reason": "The transcript contains only a passing mention."
+        },
+        {
+          "topic": "Meeting administration",
+          "aliases": ["Agenda approval"],
+          "reason": "Call-to-order and voting language is procedural."
+        }
+      ],
+      "reviewer_notes": {
+        "status": "synthetic_expectation",
+        "reviewer": "Fixture author",
+        "reviewed_on": null,
+        "summary": "Synthetic expectations exercise normalization, a passing mention, public comment, and procedural exclusion.",
+        "boundary_notes": "Housing affordability and residential zoning must remain related but distinct."
+      },
+      "dimensions": {
+        "year": 2024,
+        "meeting_type": "regular",
+        "duration": "long",
+        "recording_quality": "clean",
+        "includes_public_comment": true,
+        "includes_procedural_content": true,
+        "ambiguous_topic_boundaries": false,
+        "related_but_distinct_topics": true
+      }
+    },
+    {
+      "meeting_id": "synthetic-benchmark-2025-special",
+      "provenance": {
+        "source_url": "https://benchmark.synthetic.test/2025-special",
+        "source_label": "Synthetic special-meeting development fixture",
+        "corpus_kind": "synthetic_development",
+        "attribution": "Authored for deterministic local development; no real speaker or meeting is represented."
+      },
+      "transcript_span": {
+        "start_seconds": 0.0,
+        "end_seconds": 300.0,
+        "segments": [
+          {
+            "id": "special-procedure-open",
+            "sequence": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 20.0,
+            "speaker_label": "Clerk",
+            "text": "The clerk opens this synthetic special meeting and reads the single-item agenda.",
+            "content_kind": "procedural"
+          },
+          {
+            "id": "special-data-center-1",
+            "sequence": 1,
+            "start_seconds": 20.0,
+            "end_seconds": 90.0,
+            "speaker_label": "Economic development staff",
+            "text": "Staff describe a fictional data-center development, its proposed site, construction schedule, and local employment estimates.",
+            "content_kind": "substantive"
+          },
+          {
+            "id": "special-shared-boundary",
+            "sequence": 2,
+            "start_seconds": 90.0,
+            "end_seconds": 170.0,
+            "speaker_label": "Utility staff",
+            "text": "The data-center proposal would create a large new electricity load, so staff evaluate substation capacity and peak energy demand.",
+            "content_kind": "substantive"
+          },
+          {
+            "id": "special-grid-1",
+            "sequence": 3,
+            "start_seconds": 170.0,
+            "end_seconds": 250.0,
+            "speaker_label": "Council member",
+            "text": "Council members continue a distinct discussion of grid capacity, clean-energy supply, and who would pay for transmission upgrades.",
+            "content_kind": "substantive"
+          },
+          {
+            "id": "special-passing-ai",
+            "sequence": 4,
+            "start_seconds": 250.0,
+            "end_seconds": 270.0,
+            "speaker_label": "Council member",
+            "text": "One question mentions artificial-intelligence software, but no procurement proposal is discussed.",
+            "content_kind": "substantive"
+          },
+          {
+            "id": "special-procedure-close",
+            "sequence": 5,
+            "start_seconds": 270.0,
+            "end_seconds": 300.0,
+            "speaker_label": "Chair",
+            "text": "The chair closes public deliberation and adjourns the synthetic special meeting.",
+            "content_kind": "procedural"
+          }
+        ]
+      },
+      "expected_major_topics": [
+        {
+          "canonical_topic": "Data center development",
+          "accepted_labels": ["Data centers"],
+          "expected_evidence_segment_ids": ["special-data-center-1", "special-shared-boundary"],
+          "attention_range": {
+            "minimum_duration_seconds": 130.0,
+            "maximum_duration_seconds": 180.0,
+            "minimum_attention_score": null,
+            "maximum_attention_score": null
+          },
+          "reviewer_notes": "The proposal and shared-boundary segment are directly about data-center development."
+        },
+        {
+          "canonical_topic": "Electric grid capacity",
+          "accepted_labels": ["Energy demand", "Grid infrastructure"],
+          "expected_evidence_segment_ids": ["special-shared-boundary", "special-grid-1"],
+          "attention_range": {
+            "minimum_duration_seconds": 140.0,
+            "maximum_duration_seconds": 190.0,
+            "minimum_attention_score": null,
+            "maximum_attention_score": null
+          },
+          "reviewer_notes": "The shared segment begins the energy discussion, which continues as a distinct grid topic."
+        }
+      ],
+      "forbidden_topics": [
+        {
+          "topic": "AI procurement",
+          "aliases": ["Artificial intelligence procurement"],
+          "reason": "AI is only mentioned in one brief question and no procurement is considered."
+        },
+        {
+          "topic": "Meeting administration",
+          "aliases": ["Adjournment"],
+          "reason": "Opening and adjournment are procedural."
+        }
+      ],
+      "reviewer_notes": {
+        "status": "synthetic_expectation",
+        "reviewer": "Fixture author",
+        "reviewed_on": null,
+        "summary": "Synthetic expectations exercise a short meeting, mixed recording quality, and a shared topic boundary.",
+        "boundary_notes": "Data-center development and electric-grid capacity share evidence but must remain distinct topics."
+      },
+      "dimensions": {
+        "year": 2025,
+        "meeting_type": "special",
+        "duration": "short",
+        "recording_quality": "mixed",
+        "includes_public_comment": false,
+        "includes_procedural_content": true,
+        "ambiguous_topic_boundaries": true,
+        "related_but_distinct_topics": true
+      }
+    },
+    {
+      "meeting_id": "synthetic-benchmark-2026-budget",
+      "provenance": {
+        "source_url": "https://benchmark.synthetic.test/2026-budget",
+        "source_label": "Synthetic budget-hearing development fixture",
+        "corpus_kind": "synthetic_development",
+        "attribution": "Authored for deterministic local development; no real speaker or meeting is represented."
+      },
+      "transcript_span": {
+        "start_seconds": 0.0,
+        "end_seconds": 390.0,
+        "segments": [
+          {
+            "id": "budget-procedure-open",
+            "sequence": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 30.0,
+            "speaker_label": "Clerk",
+            "text": "The clerk announces synthetic budget-hearing rules and speaker time limits.",
+            "content_kind": "procedural"
+          },
+          {
+            "id": "budget-water-1",
+            "sequence": 1,
+            "start_seconds": 30.0,
+            "end_seconds": 120.0,
+            "speaker_label": "Water department staff",
+            "text": "With intermittent synthetic audio noise, staff explain replacement costs for aging drinking-water mains and pump stations.",
+            "content_kind": "substantive"
+          },
+          {
+            "id": "budget-water-2",
+            "sequence": 2,
+            "start_seconds": 120.0,
+            "end_seconds": 200.0,
+            "speaker_label": "Council member",
+            "text": "Council members compare water-infrastructure financing options and discuss ratepayer impacts.",
+            "content_kind": "substantive"
+          },
+          {
+            "id": "budget-stormwater-1",
+            "sequence": 3,
+            "start_seconds": 200.0,
+            "end_seconds": 280.0,
+            "speaker_label": "Stormwater staff",
+            "text": "A separate budget request would repair storm drains, reduce flood risk, and improve runoff water quality.",
+            "content_kind": "substantive"
+          },
+          {
+            "id": "budget-stormwater-2",
+            "sequence": 4,
+            "start_seconds": 280.0,
+            "end_seconds": 350.0,
+            "speaker_label": "Public commenter",
+            "text": "A synthetic public commenter supports stormwater maintenance and describes recurring neighborhood flooding.",
+            "content_kind": "substantive"
+          },
+          {
+            "id": "budget-passing-transit",
+            "sequence": 5,
+            "start_seconds": 350.0,
+            "end_seconds": 365.0,
+            "speaker_label": "Public commenter",
+            "text": "The commenter briefly asks that a future hearing also consider transit service.",
+            "content_kind": "substantive"
+          },
+          {
+            "id": "budget-procedure-close",
+            "sequence": 6,
+            "start_seconds": 365.0,
+            "end_seconds": 390.0,
+            "speaker_label": "Chair",
+            "text": "The chair records the item as heard and moves to the next synthetic department presentation.",
+            "content_kind": "procedural"
+          }
+        ]
+      },
+      "expected_major_topics": [
+        {
+          "canonical_topic": "Drinking water infrastructure",
+          "accepted_labels": ["Water infrastructure", "Water main replacement"],
+          "expected_evidence_segment_ids": ["budget-water-1", "budget-water-2"],
+          "attention_range": {
+            "minimum_duration_seconds": 150.0,
+            "maximum_duration_seconds": 210.0,
+            "minimum_attention_score": null,
+            "maximum_attention_score": null
+          },
+          "reviewer_notes": "Two sustained segments concern drinking-water capital needs and financing."
+        },
+        {
+          "canonical_topic": "Stormwater infrastructure",
+          "accepted_labels": ["Storm drains", "Flood control"],
+          "expected_evidence_segment_ids": ["budget-stormwater-1", "budget-stormwater-2"],
+          "attention_range": {
+            "minimum_duration_seconds": 130.0,
+            "maximum_duration_seconds": 190.0,
+            "minimum_attention_score": null,
+            "maximum_attention_score": null
+          },
+          "reviewer_notes": "Stormwater is water-related but has separate infrastructure, funding, and evidence."
+        }
+      ],
+      "forbidden_topics": [
+        {
+          "topic": "Transit service",
+          "aliases": ["Public transit"],
+          "reason": "Transit receives only a brief request for a future hearing."
+        },
+        {
+          "topic": "Meeting administration",
+          "aliases": ["Speaker rules"],
+          "reason": "Hearing rules and item transitions are procedural."
+        }
+      ],
+      "reviewer_notes": {
+        "status": "synthetic_expectation",
+        "reviewer": "Fixture author",
+        "reviewed_on": null,
+        "summary": "Synthetic expectations exercise degraded audio, public comment, and a passing transit mention.",
+        "boundary_notes": "Drinking-water and stormwater infrastructure are related but meaningfully distinct."
+      },
+      "dimensions": {
+        "year": 2026,
+        "meeting_type": "budget_hearing",
+        "duration": "medium",
+        "recording_quality": "degraded",
+        "includes_public_comment": true,
+        "includes_procedural_content": true,
+        "ambiguous_topic_boundaries": false,
+        "related_but_distinct_topics": true
+      }
+    }
+  ]
+}

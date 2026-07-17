@@ -1,0 +1,1 @@
+"""FastAPI read-application tests."""

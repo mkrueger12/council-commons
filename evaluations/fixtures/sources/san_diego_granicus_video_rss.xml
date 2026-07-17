@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<rss version="2.0"
+    xmlns:gran="https://www.granicus.com/schema/rss-supplements">
+  <channel>
+    <title>City of San Diego: City Council Meetings (Videos Feed)</title>
+    <link>https://sandiego.granicus.com/ViewPublisher.php?view_id=3</link>
+    <item>
+      <guid isPermaLink="false">a5a3b37a-3093-4a2f-95e0-80ec2e5a8b1f</guid>
+      <title>Tuesday Agenda Revised Added S500-S511 - Jul 14, 2026</title>
+      <pubDate>Tue, 14 Jul 2026 10:00:00 -0800</pubDate>
+      <gran:pubDateParts yr="2026" mo="07" day="14" hr="10" min="00" sec="0" tz="7" />
+      <link>https://sandiego.granicus.com/MediaPlayer.php?view_id=3&amp;clip_id=9475</link>
+      <enclosure url="https://sandiego.granicus.com/DownloadFile.php?view_id=3&amp;clip_id=9475" type="video/x-ms-wmv" />
+    </item>
+    <item>
+      <guid isPermaLink="false">c9bbb5c2-339e-11f1-bb28-005056a89546</guid>
+      <title>City Council Meeting November 18 1997 - Apr 08, 2026</title>
+      <pubDate>Wed, 08 Apr 2026 04:00:00 -0800</pubDate>
+      <gran:pubDateParts yr="2026" mo="04" day="08" hr="16" min="00" sec="0" tz="7" />
+      <link>https://sandiego.granicus.com/MediaPlayer.php?view_id=3&amp;clip_id=9410</link>
+      <enclosure url="https://sandiego.granicus.com/DownloadFile.php?view_id=3&amp;clip_id=9410" type="video/x-ms-wmv" />
+    </item>
+    <item>
+      <guid isPermaLink="false">8c6f2e54-f338-11f0-bb28-005056a89546</guid>
+      <title>2026 State of the City Public Comment - Jan 16, 2026</title>
+      <pubDate>Fri, 16 Jan 2026 04:15:00 -0800</pubDate>
+      <gran:pubDateParts yr="2026" mo="01" day="16" hr="16" min="15" sec="0" tz="8" />
+      <link>https://sandiego.granicus.com/MediaPlayer.php?view_id=3&amp;clip_id=9360</link>
+    </item>
+    <item>
+      <guid isPermaLink="false">unsafe-record</guid>
+      <title>Special Agenda - Jul 01, 2026</title>
+      <gran:pubDateParts yr="2026" mo="07" day="01" hr="10" min="00" sec="0" tz="7" />
+      <link>http://127.0.0.1/MediaPlayer.php?view_id=3&amp;clip_id=9998</link>
+    </item>
+    <item>
+      <guid isPermaLink="false">malformed-record</guid>
+      <gran:pubDateParts yr="2026" mo="07" day="02" hr="10" min="00" sec="0" tz="7" />
+      <link>https://sandiego.granicus.com/MediaPlayer.php?view_id=3&amp;clip_id=9999</link>
+    </item>
+  </channel>
+</rss>

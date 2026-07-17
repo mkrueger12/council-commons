@@ -1,0 +1,39 @@
+{
+  "prompt_id": "topic_extraction",
+  "prompt_version": "v1",
+  "input": {
+    "window": {
+      "id": "sd-2026-07-16:window:40-42",
+      "ordinal": 4,
+      "meeting_id": "sd-2026-07-16",
+      "segments": [
+        {
+          "id": "segment-40",
+          "sequence": 40,
+          "start_seconds": 600.0,
+          "end_seconds": 608.0,
+          "speaker_label": "Clerk",
+          "text": "Item 204 is the affordable housing bond proposal."
+        },
+        {
+          "id": "segment-41",
+          "sequence": 41,
+          "start_seconds": 608.0,
+          "end_seconds": 665.0,
+          "speaker_label": "Council member",
+          "text": "The proposal would finance rent-restricted homes near transit."
+        },
+        {
+          "id": "segment-42",
+          "sequence": 42,
+          "start_seconds": 665.0,
+          "end_seconds": 670.0,
+          "speaker_label": "Chair",
+          "text": "Please record the vote."
+        }
+      ],
+      "start_seconds": 600.0,
+      "end_seconds": 670.0
+    }
+  }
+}

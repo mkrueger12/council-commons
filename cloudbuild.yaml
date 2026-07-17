@@ -1,0 +1,146 @@
+timeout: 2400s
+
+options:
+  dynamicSubstitutions: true
+  logging: CLOUD_LOGGING_ONLY
+  machineType: E2_HIGHCPU_8
+
+serviceAccount: projects/$PROJECT_ID/serviceAccounts/${_BUILD_SERVICE_ACCOUNT}
+
+substitutions:
+  _REGION: us-central1
+  _REPOSITORY: council-commons
+  _API_SERVICE: council-commons-api
+  _STREAMLIT_SERVICE: council-commons-web
+  _WORKER_JOB: council-commons-worker
+  _WORKER_MAX_RETRIES: "2"
+  _WORKER_TIMEOUT: 14400s
+  _BIGQUERY_DATASET: council_commons
+  _ARTIFACT_BUCKET: ${PROJECT_ID}-prod-cc-artifacts
+  _BUILD_SERVICE_ACCOUNT: cc-prod-build@${PROJECT_ID}.iam.gserviceaccount.com
+  _API_SERVICE_ACCOUNT: cc-prod-api@${PROJECT_ID}.iam.gserviceaccount.com
+  _STREAMLIT_SERVICE_ACCOUNT: cc-prod-web@${PROJECT_ID}.iam.gserviceaccount.com
+  _WORKER_SERVICE_ACCOUNT: cc-prod-worker@${PROJECT_ID}.iam.gserviceaccount.com
+
+steps:
+  - id: validate
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --target=validation
+      - --file=Dockerfile.api
+      - --tag=council-commons-validation:$BUILD_ID
+      - .
+
+  - id: build-api
+    name: gcr.io/cloud-builders/docker
+    waitFor: [validate]
+    args:
+      - build
+      - --file=Dockerfile.api
+      - --tag=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api:$BUILD_ID
+      - .
+
+  - id: build-streamlit
+    name: gcr.io/cloud-builders/docker
+    waitFor: [validate]
+    args:
+      - build
+      - --file=Dockerfile.streamlit
+      - --tag=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/streamlit:$BUILD_ID
+      - .
+
+  - id: build-worker
+    name: gcr.io/cloud-builders/docker
+    waitFor: [validate]
+    args:
+      - build
+      - --file=Dockerfile.worker
+      - --tag=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/worker:$BUILD_ID
+      - .
+
+  - id: push-api
+    name: gcr.io/cloud-builders/docker
+    waitFor: [build-api]
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api:$BUILD_ID
+
+  - id: push-streamlit
+    name: gcr.io/cloud-builders/docker
+    waitFor: [build-streamlit]
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/streamlit:$BUILD_ID
+
+  - id: push-worker
+    name: gcr.io/cloud-builders/docker
+    waitFor: [build-worker]
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/worker:$BUILD_ID
+
+  - id: migrate-bigquery
+    name: ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/worker:$BUILD_ID
+    waitFor: [push-api, push-streamlit, push-worker]
+    entrypoint: python
+    args:
+      - -m
+      - scripts.migrate
+      - --project=$PROJECT_ID
+      - --dataset=${_BIGQUERY_DATASET}
+      - --location=${_REGION}
+
+  - id: deploy-api
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:576.0.0-slim
+    waitFor: [migrate-bigquery]
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_API_SERVICE}
+      - --project=$PROJECT_ID
+      - --region=${_REGION}
+      - --platform=managed
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api:$BUILD_ID
+      - --service-account=${_API_SERVICE_ACCOUNT}
+      - --update-env-vars=COUNCIL_ENVIRONMENT=production,COUNCIL_PERSISTENCE_BACKEND=bigquery,COUNCIL_GCP_PROJECT=$PROJECT_ID,COUNCIL_GCP_LOCATION=${_REGION},COUNCIL_BIGQUERY_DATASET=${_BIGQUERY_DATASET},COUNCIL_ARTIFACT_BUCKET=${_ARTIFACT_BUCKET}
+      - --quiet
+
+  - id: deploy-streamlit
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:576.0.0-slim
+    waitFor: [deploy-api]
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        API_URL="$$(gcloud run services describe '${_API_SERVICE}' --project='$PROJECT_ID' --region='${_REGION}' --format='value(status.url)')"
+        gcloud run deploy '${_STREAMLIT_SERVICE}' \
+          --project='$PROJECT_ID' \
+          --region='${_REGION}' \
+          --platform=managed \
+          --image='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/streamlit:$BUILD_ID' \
+          --service-account='${_STREAMLIT_SERVICE_ACCOUNT}' \
+          --update-env-vars="COUNCIL_ENVIRONMENT=production,COUNCIL_PERSISTENCE_BACKEND=bigquery,COUNCIL_GCP_PROJECT=$PROJECT_ID,COUNCIL_GCP_LOCATION=${_REGION},COUNCIL_BIGQUERY_DATASET=${_BIGQUERY_DATASET},COUNCIL_ARTIFACT_BUCKET=${_ARTIFACT_BUCKET},COUNCIL_API_BASE_URL=$${API_URL}" \
+          --quiet
+
+  - id: deploy-worker
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:576.0.0-slim
+    waitFor: [migrate-bigquery]
+    entrypoint: gcloud
+    args:
+      - run
+      - jobs
+      - deploy
+      - ${_WORKER_JOB}
+      - --project=$PROJECT_ID
+      - --region=${_REGION}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/worker:$BUILD_ID
+      - --service-account=${_WORKER_SERVICE_ACCOUNT}
+      - --tasks=1
+      - --max-retries=${_WORKER_MAX_RETRIES}
+      - --task-timeout=${_WORKER_TIMEOUT}
+      - --command=python
+      - --args=-m,apps.worker.main,daily
+      - --update-env-vars=COUNCIL_ENVIRONMENT=production,COUNCIL_PERSISTENCE_BACKEND=bigquery,COUNCIL_GCP_PROJECT=$PROJECT_ID,COUNCIL_GCP_LOCATION=${_REGION},COUNCIL_BIGQUERY_DATASET=${_BIGQUERY_DATASET},COUNCIL_ARTIFACT_BUCKET=${_ARTIFACT_BUCKET}
+      - --quiet

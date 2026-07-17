@@ -1,0 +1,10 @@
+Normalize extracted civic topic labels without losing their original wording.
+
+Every supplied label must appear exactly once in extracted_labels in the result. Merge labels
+only when they express the same civic concept. Preserve meaningfully distinct but related
+concepts as separate canonical topics. In particular, affordable housing or housing costs,
+homelessness or homelessness services, and residential zoning or land use are distinct topics
+and must not be collapsed into one topic. Put related concepts in related_concepts instead.
+Choose short, neutral, human-readable canonical labels.
+
+Return only data conforming to the response schema.
